@@ -1,0 +1,3 @@
+# .gitignore
+target/*
+!target/cucumber-report.html
