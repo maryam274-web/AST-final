@@ -1,0 +1,12 @@
+# Java / Maven
+part-a-cucumber/target/
+
+# Node / Cypress
+part-b-cypress/node_modules/
+part-b-cypress/cypress/screenshots/
+part-b-cypress/cypress/videos/
+part-b-cypress/cypress/downloads/
+
+# OS/editor junk
+.DS_Store
+*.log

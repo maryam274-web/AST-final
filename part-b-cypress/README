@@ -1,0 +1,35 @@
+# Cypress E2E Tests — Saucedemo
+
+## Setup
+    npm install
+
+## How to run all tests
+    npx cypress run --browser chrome
+
+## How to run a single spec
+    npx cypress run --browser chrome --spec "cypress/e2e/login.cy.js"
+
+## Project structure
+
+### Task 1 — UI Test Suite
+    cypress/e2e/login.cy.js       -> Login Test 1, 2, 3
+    cypress/e2e/navigation.cy.js  -> Navigation Test 1, 2
+    cypress/e2e/form.cy.js        -> Form Test 1
+
+### Task 2 — Assertions, Aliases & Custom Commands
+    cypress/e2e/assertions.cy.js  -> 3 assertion-type tests + 1 negative assertion
+    cypress/e2e/custom.cy.js      -> alias usage + custom command usage
+    cypress/support/commands.js   -> cy.login() custom command
+
+## What Task 2 covers
+- Three assertion types, each on a different element: `be.visible` (cart icon),
+  `have.text` (page title), and `have.attr` (sort dropdown's value attribute).
+- A negative assertion (`not.exist`) confirming no error banner renders after
+  a successful login.
+- An alias (`cy.get(...).as('firstItem')`) created once and reused twice in
+  the same test — first to check the item name, then to click its button and
+  verify the button's label changed.
+- A custom command (`cy.login`) defined in `cypress/support/commands.js`,
+  used via `beforeEach` in both assertions.cy.js and custom.cy.js instead of
+  repeating the visit/type/type/click steps in every test.
+
